@@ -54,8 +54,3 @@ Depois acesse: [http://localhost:3000](http://localhost:3000)
 
 Ou simplesmente abra o arquivo `dashboard/index.html` direto no navegador.
 
----
-
-**Candidato:** [Seu Nome]  
-**Vaga:** Revenue Operations  
-**Data:** Abril 2026
