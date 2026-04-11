@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dionísio CS · Central de Atendimento</title>
+    <meta name="description" content="Dashboard de monitoramento de atendimento WhatsApp - Dionísio IA">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">🍷</span>
+                <span class="logo-text">Dionísio</span>
+            </div>
+            <span class="logo-badge">CS Hub</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="operational" id="nav-operational">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Operacional</span>
+                <span class="nav-badge pulse" id="nav-badge-alerts">3</span>
+            </a>
+            <a href="#" class="nav-item" data-view="management" id="nav-management">
+                <span class="nav-icon">📈</span>
+                <span class="nav-label">Gerencial</span>
+            </a>
+            <a href="#" class="nav-item" data-view="executive" id="nav-executive">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">Executivo</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section">
+            <h4 class="sidebar-section-title">Minha Fila</h4>
+            <div class="my-queue" id="my-queue">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">AP</div>
+                <div class="user-details">
+                    <span class="user-name">Ana Paula</span>
+                    <span class="user-role">Analista CS</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1 id="view-title">Painel Operacional</h1>
+                <span class="header-subtitle" id="view-subtitle">Monitoramento em tempo real</span>
+            </div>
+            <div class="header-right">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>Ao vivo</span>
+                </div>
+                <div class="header-time" id="header-time">15:42</div>
+                <button class="notification-btn" id="notification-btn">
+                    <span class="notif-icon">🔔</span>
+                    <span class="notif-count" id="notif-count">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== OPERATIONAL VIEW ==================== -->
+        <div class="view-content active" id="view-operational">
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card kpi-critical" id="kpi-vacuo">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">🔴</span>
+                        <span class="kpi-trend trend-up">↑ +3</span>
+                    </div>
+                    <div class="kpi-value" id="kpi-vacuo-value">12</div>
+                    <div class="kpi-label">No Vácuo Agora</div>
+                    <div class="kpi-sublabel">clientes aguardando resposta</div>
+                </div>
+                <div class="kpi-card kpi-time">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">⏱️</span>
+                        <span class="kpi-trend trend-down">↓ -8min</span>
+                    </div>
+                    <div class="kpi-value" id="kpi-tempo-value">47<span class="kpi-unit">min</span></div>
+                    <div class="kpi-label">Tempo Médio</div>
+                    <div class="kpi-sublabel">primeira resposta hoje</div>
+                </div>
+                <div class="kpi-card kpi-sla">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">📊</span>
+                        <span class="kpi-trend trend-down">↓ -2%</span>
+                    </div>
+                    <div class="kpi-value" id="kpi-sla-value">78<span class="kpi-unit">%</span></div>
+                    <div class="kpi-label">SLA Compliance</div>
+                    <div class="kpi-sublabel">meta: 90%</div>
+                </div>
+                <div class="kpi-card kpi-msgs">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">📨</span>
+                        <span class="kpi-trend trend-neutral">→ normal</span>
+                    </div>
+                    <div class="kpi-value" id="kpi-msgs-value">342</div>
+                    <div class="kpi-label">Mensagens Hoje</div>
+                    <div class="kpi-sublabel">recebidas dos clientes</div>
+                </div>
+            </section>
+
+            <!-- Main Grid -->
+            <section class="content-grid">
+                <!-- Left Column: Waiting Queue -->
+                <div class="panel panel-queue">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="panel-title-icon">⚡</span>
+                            Clientes Aguardando Resposta
+                        </h2>
+                        <div class="panel-controls">
+                            <select class="filter-select" id="filter-status">
+                                <option value="all">Todos</option>
+                                <option value="critical">🔴 Críticos</option>
+                                <option value="alert">🟠 Alertas</option>
+                                <option value="pending">🟡 Pendentes</option>
+                            </select>
+                            <select class="filter-select" id="filter-sort">
+                                <option value="time">Maior tempo</option>
+                                <option value="priority">Prioridade</option>
+                                <option value="name">Alfabético</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="queue-list" id="queue-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- SLA Distribution -->
+                    <div class="panel panel-sla">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">🎯</span>
+                                Distribuição de SLA
+                            </h2>
+                        </div>
+                        <div class="sla-bars" id="sla-bars">
+                            <div class="sla-bar-row">
+                                <span class="sla-label">✅ No prazo (&lt;30min)</span>
+                                <div class="sla-bar-track">
+                                    <div class="sla-bar-fill sla-green" style="width: 52%"></div>
+                                </div>
+                                <span class="sla-value">120</span>
+                            </div>
+                            <div class="sla-bar-row">
+                                <span class="sla-label">🟡 Atenção (30min-2h)</span>
+                                <div class="sla-bar-track">
+                                    <div class="sla-bar-fill sla-yellow" style="width: 28%"></div>
+                                </div>
+                                <span class="sla-value">65</span>
+                            </div>
+                            <div class="sla-bar-row">
+                                <span class="sla-label">🟠 Alerta (2h-4h)</span>
+                                <div class="sla-bar-track">
+                                    <div class="sla-bar-fill sla-orange" style="width: 12%"></div>
+                                </div>
+                                <span class="sla-value">28</span>
+                            </div>
+                            <div class="sla-bar-row">
+                                <span class="sla-label">🔴 Crítico (&gt;4h)</span>
+                                <div class="sla-bar-track">
+                                    <div class="sla-bar-fill sla-red" style="width: 8%"></div>
+                                </div>
+                                <span class="sla-value">17</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Timeline -->
+                    <div class="panel panel-timeline">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">💬</span>
+                                Atividade Recente
+                            </h2>
+                        </div>
+                        <div class="timeline" id="timeline">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Health Score Preview -->
+                    <div class="panel panel-health">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">💖</span>
+                                Health Score — Clientes em Risco
+                            </h2>
+                        </div>
+                        <div class="health-list" id="health-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== MANAGEMENT VIEW ==================== -->
+        <div class="view-content" id="view-management">
+            <section class="kpi-grid">
+                <div class="kpi-card kpi-time">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">📉</span>
+                        <span class="kpi-trend trend-down">↓ melhorando</span>
+                    </div>
+                    <div class="kpi-value">42<span class="kpi-unit">min</span></div>
+                    <div class="kpi-label">Tempo Médio Semanal</div>
+                    <div class="kpi-sublabel">semana anterior: 55min</div>
+                </div>
+                <div class="kpi-card kpi-sla">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">🏆</span>
+                    </div>
+                    <div class="kpi-value">82<span class="kpi-unit">%</span></div>
+                    <div class="kpi-label">SLA Semanal</div>
+                    <div class="kpi-sublabel">meta: 90%</div>
+                </div>
+                <div class="kpi-card kpi-msgs">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">👥</span>
+                    </div>
+                    <div class="kpi-value">4</div>
+                    <div class="kpi-label">Analistas Ativos</div>
+                    <div class="kpi-sublabel">capacidade: 60 grupos cada</div>
+                </div>
+                <div class="kpi-card kpi-critical">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">⚠️</span>
+                    </div>
+                    <div class="kpi-value">7</div>
+                    <div class="kpi-label">Clientes em Risco</div>
+                    <div class="kpi-sublabel">health score &lt; 60</div>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <!-- Team Performance -->
+                <div class="panel panel-team">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="panel-title-icon">👤</span>
+                            Performance do Time
+                        </h2>
+                    </div>
+                    <div class="team-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Analista</th>
+                                    <th>Grupos</th>
+                                    <th>Tempo Médio</th>
+                                    <th>SLA</th>
+                                    <th>Vácuos</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="team-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <!-- Heatmap -->
+                    <div class="panel panel-heatmap">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">🔥</span>
+                                Pico de Demanda (Heatmap)
+                            </h2>
+                        </div>
+                        <div class="heatmap-container" id="heatmap">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Trend Chart -->
+                    <div class="panel panel-trend">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">📈</span>
+                                Tendência — Tempo de Resposta (30 dias)
+                            </h2>
+                        </div>
+                        <div class="chart-container" id="trend-chart">
+                            <!-- SVG chart rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== EXECUTIVE VIEW ==================== -->
+        <div class="view-content" id="view-executive">
+            <section class="kpi-grid kpi-grid-3">
+                <div class="kpi-card kpi-exec kpi-exec-1">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">📊</span>
+                    </div>
+                    <div class="kpi-value">82<span class="kpi-unit">%</span></div>
+                    <div class="kpi-label">SLA Compliance Mensal</div>
+                    <div class="kpi-progress">
+                        <div class="kpi-progress-bar" style="width: 82%"></div>
+                    </div>
+                    <div class="kpi-sublabel">Meta: 90% | Mês anterior: 75%</div>
+                </div>
+                <div class="kpi-card kpi-exec kpi-exec-2">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">💀</span>
+                    </div>
+                    <div class="kpi-value">R$45<span class="kpi-unit">k</span></div>
+                    <div class="kpi-label">Receita em Risco</div>
+                    <div class="kpi-sublabel">7 clientes com health score crítico</div>
+                </div>
+                <div class="kpi-card kpi-exec kpi-exec-3">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">🎯</span>
+                    </div>
+                    <div class="kpi-value">72</div>
+                    <div class="kpi-label">NPS Estimado</div>
+                    <div class="kpi-sublabel">baseado em tempo de resposta e sentimento</div>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="panel panel-exec-chart">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="panel-title-icon">📈</span>
+                            Evolução Semanal
+                        </h2>
+                    </div>
+                    <div class="exec-chart-container" id="exec-chart">
+                        <!-- SVG rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <div class="panel panel-churn-risk">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">🚨</span>
+                                Top Clientes em Risco de Churn
+                            </h2>
+                        </div>
+                        <div class="churn-list" id="churn-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="panel panel-summary">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">📋</span>
+                                Resumo Executivo
+                            </h2>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-item">
+                                <span class="summary-icon">✅</span>
+                                <span class="summary-text">Tempo médio de resposta <strong>reduziu 15%</strong> em relação ao mês passado</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-icon">⚠️</span>
+                                <span class="summary-text"><strong>7 clientes</strong> com health score abaixo de 60 — ação proativa recomendada</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-icon">📊</span>
+                                <span class="summary-text">Horários de pico (11h-13h) concentram <strong>38% do volume</strong></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-icon">💡</span>
+                                <span class="summary-text">Distribuir mais analistas no turno da manhã pode melhorar SLA em <strong>~8pp</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel hidden" id="notification-panel">
+        <div class="notif-panel-header">
+            <h3>Alertas Recentes</h3>
+            <button class="notif-close" id="notif-close">✕</button>
+        </div>
+        <div class="notif-list" id="notif-list">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
