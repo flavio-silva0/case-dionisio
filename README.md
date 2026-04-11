@@ -1,29 +1,58 @@
 # Case Técnico — Revenue Operations | Dionísio IA
 
-## Estrutura do Projeto
+Entrega de case técnico para a vaga de Revenue Operations na Dionísio IA.
+
+O desafio: propor uma solução para o problema de "vácuo no atendimento" — clientes que ficam sem resposta nos grupos de WhatsApp da plataforma.
+
+---
+
+## O que tem aqui
 
 ```
 case-dionisio/
-├── README.md                    # Este arquivo
-├── CASE_TECNICO.md             # Documento completo do case (entrega principal)
-├── dashboard/                   # Protótipo funcional do dashboard
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-└── diagramas/                   # Diagramas de arquitetura (embeddados no doc)
+├── README.md           # Este arquivo
+├── CASE_TECNICO.md     # A proposta completa (entrega principal)
+└── dashboard/          # Protótipo funcional do dashboard
+    ├── index.html
+    ├── style.css
+    └── app.js
 ```
 
-## Como Visualizar
+### CASE_TECNICO.md
 
-### Dashboard
+A proposta cobre:
+- Diagnóstico do problema (por que o WhatsApp quebra em escala)
+- Os 3 principais riscos para o negócio se nada mudar
+- O que está alimentando o problema além do óbvio
+- Arquitetura da solução (captura de mensagens, detecção de vácuo, escalas de alerta)
+- Dashboard: métricas que importam e quem usa o quê
+- Plano de quick win para os primeiros 7 dias (~R$ 50/mês)
+- Ideias além do óbvio: alerta de sumiço, IA que compra tempo e health score preditivo
+
+### dashboard/
+
+Protótipo interativo com três visões:
+- **Operacional** — fila de clientes aguardando, timeline ao vivo, minha fila
+- **Gerencial** — performance do time, heatmap de horários, clientes em risco de churn
+- **Executivo** — SLA semanal e tendências
+
+---
+
+## Como rodar o dashboard localmente
+
+O dashboard é HTML/CSS/JS puro, sem dependências. Qualquer um desses funciona:
+
 ```bash
-# Abra o arquivo dashboard/index.html no navegador
-# Ou use um server local:
+# Python (já vem instalado na maioria das máquinas)
+python -m http.server 3000 --directory dashboard
+
+# Node.js
 npx -y serve ./dashboard
 ```
 
-### Documento
-Abra `CASE_TECNICO.md` em qualquer visualizador Markdown.
+Depois acesse: [http://localhost:3000](http://localhost:3000)
+
+Ou simplesmente abra o arquivo `dashboard/index.html` direto no navegador.
 
 ---
 
